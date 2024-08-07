@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title><%= title %></title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+
+<body>
+  <h1><%= title %></h1>
+  <p>EJS Welcome to <%= title %></p>
+
+  <!-- 变量赋值：数据是从 routes 文件夹下的 index.js 文件获取的 -->
+  <p><%= msg %></p>
+
+  <!-- 如果没有 name 这个参数，而又在模板上渲染了，那么会报错，解决方法： locals.name -->
+  <!-- 把报错的那行注释掉，还不行，只能直接删除那行代码 -->
+  <p><%= locals.name %></p>
+
+  <!-- if 语句 -->
+  <div>
+    <% if(isMe){ %>
+    <a href="#">@ 提到我的(3)</a>
+    <% }else{ %>
+    <button>关注</button>
+    <% } %>
+  </div>
+
+  <!-- 引用组件 -->
+  <%- include('widgets/user-info1',{
+    isMe
+  }) %>
+
+  <%- include('widgets/blog-list1',{
+    blogList
+  }) %>
+
+  <script>
+    console.log('index 打印')
+  </script>
+
+</body>
+
+</html>
