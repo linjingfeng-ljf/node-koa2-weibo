@@ -39,32 +39,42 @@ if (isProd) {
     redirect: '/error'
   }
 }
+
+// 监听错误信息事件
 onerror(app, onerrorConf)
 
-// middlewares
+// middlewares 
+// 提交 post 事件的传参，解析 json form 传参
 app.use(bodyparser({
   enableTypes: ['json', 'form', 'text']
 }))
-app.use(json())
-app.use(logger())
+app.use(json()) // 解析 json 传参
+
+app.use(logger()) // 日志
+
+// 静态文件处理
 // app.use(require('koa-static')(__dirname + '/public')) // 引用静态文件
 // app.use(require('koa-static')(__dirname + '../uploadFiles')) // 这样写是不对的，引用了两次 require('koa-static')
 app.use(koaStatic(__dirname + '/public')) // 引用静态文件（__dirname 当前目录下的 public 文件夹）
 app.use(koaStatic(path.join(__dirname, '..', 'uploadFiles'))) // 引用静态文件（__dirname 是当前目录，.. 是上一级目录，找到 uploadFiles 文件夹）
 
+// 解析 ejs 后端模板引擎
+// ejs 是一种SSR（服务端渲染）的模板引擎
 app.use(views(__dirname + '/views', {
   extension: 'ejs'
 }))
 
 // session 配置（写在定义路由之前）
 // 用户的登录信息，一般用 cookie 来做标识（在客户端，浏览器上的）；服务端验证用户的 cookie 信息，是用 session 做的（服务端）
+// 如果把用户的 session 都放在 node 进程中的话，那么 node 的内存很快就没了（操作系统会限制每个进程的最大可用内存），所以需要把 session 放在 redis 中
 // 线上环境的 node 是多进程的，但是不同进程之间的 session 是不共享的，就会导致用户登录了 session1 ，但是某些操作用到了 session2，还是要重新登录一次
 // 所以 session 必须放在同一个地方，就放在内存 redis
+// node 进程 和 redis 进程 和 mysql 进程，各自分开，方便扩展
 // 客户端的 cookie 对应着服务端的 session
 app.keys = [SESSION_SECRET_KEY] // 生成 cookie 密文，防止黑客攻击
 app.use(session({
-  key: 'weibo.sid', // cookie name 默认是 'koa.sid' （用户在浏览器显示出来的 cookie 与 服务端 redis 的存储 session 是对应上的）
-  prefix: 'weibo:sess:', // redis key 的前缀，默认是 'koa:sess:' （用户在浏览器显示出来的 cookie 与 服务端 redis 的存储 session 是对应上的）
+  key: 'weibo.sid', // cookie name 的前缀，显示在浏览器的，默认是 'koa.sid' （用户在浏览器显示出来的 cookie 与 服务端 redis 的存储 session 是对应上的）
+  prefix: 'weibo:sess:', // redis key 的前缀，显示在服务器的 redis，默认是 'koa:sess:' （用户在浏览器显示出来的 cookie 与 服务端 redis 的存储 session 是对应上的）
   cookie: {
     path: '/', // 任何路径都会携带 cookie
     httpOnly: true, // 只允许服务端作修改
@@ -92,7 +102,7 @@ app.use(async (ctx, next) => {
   console.log(`${ctx.method} ${ctx.url} - ${ms}ms`)
 })
 
-// routes
+// 路由注册 routes
 app.use(indexTest.routes(), indexTest.allowedMethods()) // 测试文件
 app.use(atAPIRouter.routes(), atAPIRouter.allowedMethods())
 app.use(squareAPIRouter.routes(), squareAPIRouter.allowedMethods())
@@ -106,6 +116,7 @@ app.use(errorViewRouter.routes(), errorViewRouter.allowedMethods()) // 404 路�
 
 
 // error-handling
+// 控制台 F12 console.log
 app.on('error', (err, ctx) => {
   console.error('server error', err, ctx)
 })
