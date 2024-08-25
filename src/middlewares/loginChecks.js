@@ -34,6 +34,7 @@ async function loginRedirect(ctx, next) {
   }
   // 未登录
   const curUrl = ctx.url // 当前路由
+  // console.log(curUrl, encodeURIComponent(curUrl)) 一个地址是 localhost:3000/setting ，那么 curUrl 是 /setting ，encodeURIComponent(curUrl) 是 %2Fsetting
   ctx.redirect('/login?url=' + encodeURIComponent(curUrl))
   // ctx.redirect 路由的跳转（这里是跳转到 login ，并且携带参数，encodeURIComponent 是路由的编码）
   // 例子：去访问设置页，发现没有登录，就被强制跳转到登录页，此时带上设置页路由的信息，当登录成功后，还是要自动跳转到设置页去的
