@@ -31,7 +31,8 @@ router.post('/isExist', async (ctx, next) => {
 
 // 注册路由
 router.post('/register', genValidator(userValidate), async (ctx, next) => {
-  // genValidator(userValidate) 是校验函数
+  // 当前这里有2个中间件
+  // genValidator(userValidate) 是校验函数（中间件，通过了就会走 next 函数；就进入到下一个 async(ctx,next)=>{} ）
   // 校验通过了，才调用 controller 层的逻辑
   const { userName, password, gender } = ctx.request.body
 

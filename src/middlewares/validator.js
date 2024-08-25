@@ -3,12 +3,8 @@
  * @author ljf
  */
 
-const {
-  ErrorModel
-} = require('../model/ResModel')
-const {
-  jsonSchemaFileInfo
-} = require('../model/ErrorInfo')
+const { ErrorModel } = require('../model/ResModel')
+const { jsonSchemaFileInfo } = require('../model/ErrorInfo')
 
 /**
  * 生成 json schema 验证中间件
@@ -35,5 +31,5 @@ function genValidator(validateFn) {
 }
 
 module.exports = {
-  genValidator
+  genValidator,
 }
