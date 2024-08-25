@@ -3,12 +3,8 @@
  * @author ljf
  */
 
-const {
-  ErrorModel
-} = require('../model/ResModel')
-const {
-  loginCheckFailInfo
-} = require('../model/ErrorInfo')
+const { ErrorModel } = require('../model/ResModel')
+const { loginCheckFailInfo } = require('../model/ErrorInfo')
 
 /**
  * API 登录验证
@@ -46,5 +42,5 @@ async function loginRedirect(ctx, next) {
 
 module.exports = {
   loginCheck,
-  loginRedirect
+  loginRedirect,
 }
