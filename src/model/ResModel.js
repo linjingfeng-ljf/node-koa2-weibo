@@ -8,11 +8,7 @@
  */
 class BaseModel {
   // class 类 ， constructor 构造函数
-  constructor({
-    errno,
-    data,
-    message
-  }) {
+  constructor({ errno, data, message }) {
     this.errno = errno
     if (data) {
       this.data = data
@@ -28,7 +24,7 @@ class BaseModel {
 //   data: {
 //     userName: 'xxx'
 //   }
-// } 
+// }
 // {
 //   errno: -1,
 //   message: 'xxx'
@@ -42,7 +38,7 @@ class SuccessModel extends BaseModel {
   constructor(data = {}) {
     super({
       errno: 0,
-      data
+      data,
     })
   }
 }
@@ -51,18 +47,15 @@ class SuccessModel extends BaseModel {
  * 失败的数据类型
  */
 class ErrorModel extends BaseModel {
-  constructor({
-    errno,
-    message
-  }) {
+  constructor({ errno, message }) {
     super({
       errno,
-      message
+      message,
     })
   }
 }
 
 module.exports = {
   SuccessModel,
-  ErrorModel
+  ErrorModel,
 }

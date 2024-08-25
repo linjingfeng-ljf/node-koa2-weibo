@@ -1,17 +1,11 @@
 /**
- * @description user service 
+ * @description user service
  * @author ljf
  */
 
-const {
-  User
-} = require('../db/model/index')
-const {
-  formatUser
-} = require('./_format')
-const {
-  addFollower
-} = require('./user-relation')
+const { User } = require('../db/model/index')
+const { formatUser } = require('./_format')
+const { addFollower } = require('./user-relation')
 
 // 调用数据库，异步，所以使用 async 和 await
 /**
@@ -22,18 +16,18 @@ const {
 async function getUserInfo(userName, password) {
   // 查询条件
   const whereOpt = {
-    userName
+    userName,
   }
   if (password) {
     Object.assign(whereOpt, {
-      password
+      password,
     })
   }
 
   // 查询
   const result = await User.findOne({
     attributes: ['id', 'userName', 'nickName', 'picture', 'city'],
-    where: whereOpt
+    where: whereOpt,
   })
   if (result == null) {
     return result
@@ -51,17 +45,12 @@ async function getUserInfo(userName, password) {
  * @param {number} gender 性别
  * @param {string} nickName 昵称
  */
-async function createUser({
-  userName,
-  password,
-  gender = 3,
-  nickName
-}) {
+async function createUser({ userName, password, gender = 3, nickName }) {
   const result = await User.create({
     userName,
     password,
     gender,
-    nickName: nickName ? nickName : userName
+    nickName: nickName ? nickName : userName,
   })
   const data = result.dataValues
 
@@ -78,8 +67,8 @@ async function createUser({
 async function deleteUser(userName) {
   const result = await User.destroy({
     where: {
-      userName
-    }
+      userName,
+    },
   })
   // result 删除的行数
   return result > 0
@@ -90,15 +79,10 @@ async function deleteUser(userName) {
  * @param {Object} param0 要修改的内容 { newPassword, newNickName, newPicture, newCity }
  * @param {Object} param1 查询条件 { userName, password }
  */
-async function updateUser({
-  newPassword,
-  newNickName,
-  newPicture,
-  newCity
-}, {
-  userName,
-  password
-}) {
+async function updateUser(
+  { newPassword, newNickName, newPicture, newCity },
+  { userName, password }
+) {
   // 拼接修改内容
   const updateData = {}
   if (newPassword) {
@@ -116,7 +100,7 @@ async function updateUser({
 
   // 拼接查询条件
   const whereData = {
-    userName
+    userName,
   }
   if (password) {
     whereData.password = password
@@ -124,7 +108,7 @@ async function updateUser({
 
   // 执行修改
   const result = await User.update(updateData, {
-    where: whereData
+    where: whereData,
   })
   return result[0] > 0 // 修改的行数是否大于0
 }
@@ -133,5 +117,5 @@ module.exports = {
   getUserInfo,
   createUser,
   deleteUser,
-  updateUser
+  updateUser,
 }

@@ -4,9 +4,7 @@
  */
 
 const crypto = require('crypto')
-const {
-  CRYPTO_SECRET_KEY
-} = require('../conf/secretKeys')
+const { CRYPTO_SECRET_KEY } = require('../conf/secretKeys')
 
 /**
  * md5 加密

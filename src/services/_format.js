@@ -3,13 +3,8 @@
  * @author ljf
  */
 
-const {
-  DEFAULT_PICTURE,
-  REG_FOR_AT_WHO
-} = require('../conf/constant')
-const {
-  timeFormat
-} = require('../utils/dt')
+const { DEFAULT_PICTURE, REG_FOR_AT_WHO } = require('../conf/constant')
+const { timeFormat } = require('../utils/dt')
 
 /**
  * 用户默认头像
@@ -60,13 +55,16 @@ function _formatContent(obj) {
   // 格式化 @
   // '哈罗 @张三 - zhangsan 你好'
   // '哈罗 <a href="/profile/zhangsan">张三</a> 你好'
-  obj.contentFormat = obj.contentFormat.replace(REG_FOR_AT_WHO, (matchStr, nickName, userName) => {
-    // replace 替换与正则表达式有关， REG_FOR_AT_WHO: /@(.+?)\s-\s(\w+?)\b/g
-    // matchStr 匹配到 @张三 - zhangsan
-    // nickName 匹配到正则表达式的第一个括号
-    // userName 匹配到正则表达式的第二个括号
-    return `<a href="/profile/${userName}">@${nickName}</a>`
-  })
+  obj.contentFormat = obj.contentFormat.replace(
+    REG_FOR_AT_WHO,
+    (matchStr, nickName, userName) => {
+      // replace 替换与正则表达式有关， REG_FOR_AT_WHO: /@(.+?)\s-\s(\w+?)\b/g
+      // matchStr 匹配到 @张三 - zhangsan
+      // nickName 匹配到正则表达式的第一个括号
+      // userName 匹配到正则表达式的第二个括号
+      return `<a href="/profile/${userName}">@${nickName}</a>`
+    }
+  )
 
   return obj
 }
@@ -92,5 +90,5 @@ function formatBlog(list) {
 
 module.exports = {
   formatUser,
-  formatBlog
+  formatBlog,
 }

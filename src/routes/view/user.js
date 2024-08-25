@@ -4,9 +4,7 @@
  */
 
 const router = require('koa-router')()
-const {
-  loginRedirect
-} = require('../../middlewares/loginChecks')
+const { loginRedirect } = require('../../middlewares/loginChecks')
 
 /**
  * 获取登录信息
@@ -14,13 +12,13 @@ const {
  */
 function getLoginInfo(ctx) {
   let data = {
-    isLogin: false // 默认未登录
+    isLogin: false, // 默认未登录
   }
   const userInfo = ctx.session.userInfo
   if (userInfo) {
     data = {
       isLogin: true,
-      userName: userInfo.userName
+      userName: userInfo.userName,
     }
   }
   return data

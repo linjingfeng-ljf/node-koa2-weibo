@@ -10,5 +10,5 @@ module.exports = {
   DECIMAL: Sequelize.DECIMAL, // 个位数数值
   TEXT: Sequelize.TEXT, // 文本
   INTEGER: Sequelize.INTEGER, // int类型
-  BOOLEAN: Sequelize.BOOLEAN // 布尔值
+  BOOLEAN: Sequelize.BOOLEAN, // 布尔值
 }

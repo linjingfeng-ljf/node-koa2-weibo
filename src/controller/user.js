@@ -7,12 +7,9 @@ const {
   getUserInfo,
   createUser,
   deleteUser,
-  updateUser
+  updateUser,
 } = require('../services/user')
-const {
-  SuccessModel,
-  ErrorModel
-} = require('../model/ResModel')
+const { SuccessModel, ErrorModel } = require('../model/ResModel')
 const {
   registerUserNameNotExistInfo,
   registerUserNameExistInfo,
@@ -20,7 +17,7 @@ const {
   loginFailInfo,
   deleteUserFailInfo,
   changeInfoFailInfo,
-  changePasswordFailInfo
+  changePasswordFailInfo,
 } = require('../model/ErrorInfo')
 const doCrypto = require('../utils/cryp')
 
@@ -50,11 +47,7 @@ async function isExist(userName) {
  * @param {string} password 密码
  * @param {number} gender 性别（1 男，2 女，3 保密）
  */
-async function register({
-  userName,
-  password,
-  gender
-}) {
+async function register({ userName, password, gender }) {
   // 业务逻辑处理
   const userInfo = await getUserInfo(userName)
   if (userInfo) {
@@ -62,14 +55,14 @@ async function register({
     return new ErrorModel(registerUserNameExistInfo)
   }
 
-  // 注册 services 
+  // 注册 services
   // 统一返回格式
   // 插入数据库有可能失败，所以使用 try catch
   try {
     await createUser({
       userName,
       password: doCrypto(password),
-      gender
+      gender,
     })
     return new SuccessModel()
   } catch (ex) {
@@ -127,14 +120,8 @@ async function deleteCurUser(userName) {
  * @param {string} city 城市
  * @param {string} picture 图片
  */
-async function changeInfo(ctx, {
-  nickName,
-  city,
-  picture
-}) {
-  const {
-    userName
-  } = ctx.session.userInfo
+async function changeInfo(ctx, { nickName, city, picture }) {
+  const { userName } = ctx.session.userInfo
 
   // 昵称不存在的话，将用户名赋值给昵称
   if (!nickName) {
@@ -142,20 +129,23 @@ async function changeInfo(ctx, {
   }
 
   // 调用 service 层
-  const result = await updateUser({
-    newNickName: nickName,
-    newPicture: picture,
-    newCity: city
-  }, {
-    userName
-  })
+  const result = await updateUser(
+    {
+      newNickName: nickName,
+      newPicture: picture,
+      newCity: city,
+    },
+    {
+      userName,
+    }
+  )
 
   if (result) {
     // 执行成功
     Object.assign(ctx.session.userInfo, {
       nickName,
       city,
-      picture
+      picture,
     })
     // 返回成功
     return new SuccessModel()
@@ -168,15 +158,18 @@ async function changeInfo(ctx, {
  * 修改密码
  * @param {string} userName 用户名
  * @param {string} password  密码
- * @param {string} newPassword 新密码 
+ * @param {string} newPassword 新密码
  */
 async function changePassword(userName, password, newPassword) {
-  const result = await updateUser({
-    newPassword: doCrypto(newPassword)
-  }, {
-    userName,
-    password: doCrypto(password)
-  })
+  const result = await updateUser(
+    {
+      newPassword: doCrypto(newPassword),
+    },
+    {
+      userName,
+      password: doCrypto(password),
+    }
+  )
   if (result) {
     // 成功
     return new SuccessModel()
@@ -201,5 +194,5 @@ module.exports = {
   deleteCurUser,
   changeInfo,
   changePassword,
-  logout
+  logout,
 }
