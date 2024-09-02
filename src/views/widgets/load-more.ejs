@@ -28,7 +28,7 @@
             }
 
             // 渲染页面
-            var $tempContainer = $(data.blogListTpl)
+            var $tempContainer = $(data.blogListTpl) // 相当于 $(`<div>123</div> <div>456</div>`)
             $tempContainer.each(function (index, item) {
                 if (item.nodeType !== 1) {
                     // 不是 DOM 元素，是其他（如 #TEXT 类型）

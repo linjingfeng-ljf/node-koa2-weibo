@@ -1,5 +1,5 @@
 /**
- * @description user api test 
+ * @description user api test
  * @author ljf
  */
 
@@ -12,7 +12,7 @@ const testUser = {
   userName,
   password,
   nickName: userName,
-  gender: 1
+  gender: 1,
 }
 
 // 存储 cookie
@@ -33,7 +33,7 @@ test('重复注册用户，应该失败', async () => {
 // 查询用户是否存在
 test('查询注册的用户名，应该存在', async () => {
   const res = await server.post('/api/user/isExist').send({
-    userName
+    userName,
   })
   expect(res.body.errno).toBe(0)
 })
@@ -44,7 +44,7 @@ test('json schema 检测，非法的格式，注册应该失败', async () => {
     userName: '123', // 用户名不是字母（或下划线）开头
     password: '1', // 最小长度不是 3
     // nickName: '',
-    gender: 'mail' // 不是数字
+    gender: 'mail', // 不是数字
   })
   expect(res.body.errno).not.toBe(0)
 })
@@ -53,7 +53,7 @@ test('json schema 检测，非法的格式，注册应该失败', async () => {
 test('登录，应该成功', async () => {
   const res = await server.post('/api/user/login').send({
     userName,
-    password
+    password,
   })
   expect(res.body.errno).toBe(0)
 
@@ -66,20 +66,26 @@ test('登录，应该成功', async () => {
 
 // 修改基本信息
 test('修改基本信息，应该成功', async () => {
-  const res = await server.patch('/api/user/changeInfo').send({
-    nickName: '测试昵称',
-    city: '测试城市',
-    picture: '/test.png'
-  }).set('cookie', COOKIE)
+  const res = await server
+    .patch('/api/user/changeInfo')
+    .send({
+      nickName: '测试昵称',
+      city: '测试城市',
+      picture: '/test.png',
+    })
+    .set('cookie', COOKIE)
   expect(res.body.errno).toBe(0)
 })
 
 // 修改密码
 test('修改密码，应该成功', async () => {
-  const res = await server.patch('/api/user/changePassword').send({
-    password,
-    newPassword: `P_${Date.now()}`
-  }).set('cookie', COOKIE)
+  const res = await server
+    .patch('/api/user/changePassword')
+    .send({
+      password,
+      newPassword: `P_${Date.now()}`,
+    })
+    .set('cookie', COOKIE)
   expect(res.body.errno).toBe(0)
 })
 
@@ -100,7 +106,7 @@ test('退出登录，应该成功', async () => {
 // 再次查询用户，应该不存在
 test('删除之后，再次查询注册的用户名，应该不存在', async () => {
   const res = await server.post('/api/user/isExist').send({
-    userName
+    userName,
   })
   expect(res.body.errno).not.toBe(0)
 })

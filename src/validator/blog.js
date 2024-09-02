@@ -10,13 +10,13 @@ const SCHEMA = {
   type: 'object',
   properties: {
     content: {
-      type: 'string'
+      type: 'string',
     },
     image: {
       type: 'string',
-      maxLength: 255
-    }
-  }
+      maxLength: 255,
+    },
+  },
 }
 
 /**

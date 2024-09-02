@@ -49,6 +49,7 @@ app.use(json()) // 解析 json 传参
 app.use(logger()) // 日志
 
 // 静态文件处理
+// public 和 uploadFiles 文件夹下的文件，可以直接通过 http 访问（例如：localhost:3000/1.jpg）
 // app.use(require('koa-static')(__dirname + '/public')) // 引用静态文件
 // app.use(require('koa-static')(__dirname + '../uploadFiles')) // 这样写是不对的，引用了两次 require('koa-static')
 app.use(koaStatic(__dirname + '/public')) // 引用静态文件（__dirname 当前目录下的 public 文件夹）

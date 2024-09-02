@@ -3,9 +3,7 @@
  * @author ljf
  */
 
-const {
-  Blog
-} = require('../../src/db/model/index')
+const { Blog } = require('../../src/db/model/index')
 
 test('Blog 微博数据模型的各个属性，符合预期', () => {
   // build 会构建一个内存的 Blog 实例，但不会提交到数据库中
@@ -13,7 +11,7 @@ test('Blog 微博数据模型的各个属性，符合预期', () => {
   const user = Blog.build({
     userId: 1,
     content: '微博内容',
-    image: '/test.png'
+    image: '/test.png',
   })
 
   // 验证各个属性

@@ -4,39 +4,19 @@
  */
 
 const xss = require('xss')
-const {
-  createBlog,
-  getFollowersBlogList
-} = require('../services/blog')
-const {
-  SuccessModel,
-  ErrorModel
-} = require('../model/ResModel')
-const {
-  createBlogFailInfo,
-} = require('../model/ErrorInfo')
-const {
-  PAGE_SIZE
-} = require('../conf/constant')
-const {
-  REG_FOR_AT_WHO
-} = require('../conf/constant')
-const {
-  getUserInfo
-} = require('../services/user')
-const {
-  createAtRelation
-} = require('../services/at-relation')
+const { createBlog, getFollowersBlogList } = require('../services/blog')
+const { SuccessModel, ErrorModel } = require('../model/ResModel')
+const { createBlogFailInfo } = require('../model/ErrorInfo')
+const { PAGE_SIZE } = require('../conf/constant')
+const { REG_FOR_AT_WHO } = require('../conf/constant')
+const { getUserInfo } = require('../services/user')
+const { createAtRelation } = require('../services/at-relation')
 
 /**
  * 创建微博
  * @param {Object} param0 创建微博所需的数据 { userId, content, image }
  */
-async function create({
-  userId,
-  content,
-  image
-}) {
+async function create({ userId, content, image }) {
   // 分析并收集 content 中的 @ 用户
   // content 格式如 '哈罗 @李四 - lisi 你好 @王五 - wangwu'
   const atUserNameList = []
@@ -54,9 +34,11 @@ async function create({
   // 根据 @ 用户名查询用户信息
   // Promise.all() 所有接口调用成功，才会返回，它里面接收的参数是 promise对象的数组
   // 方式一：数组的 map 方法，箭头函数如果需要{ }，那么要 return
-  const atUserList = await Promise.all(atUserNameList.map(userName => {
-    return getUserInfo(userName)
-  }))
+  const atUserList = await Promise.all(
+    atUserNameList.map((userName) => {
+      return getUserInfo(userName)
+    })
+  )
 
   // 方式二：数组的 map 方法，箭头函数如果不需要{ }，就可以省略 return
   // const atUserList = await Promise.all(
@@ -64,7 +46,7 @@ async function create({
   // )
 
   // 根据用户信息，获取用户 id
-  const atUserIdList = atUserList.map(user => user.id)
+  const atUserIdList = atUserList.map((user) => user.id)
 
   // 调用 service 层
   try {
@@ -72,14 +54,16 @@ async function create({
     const blog = await createBlog({
       userId,
       content: xss(content),
-      image
+      image,
     })
 
     // 创建 @ 关系
     // Promise.all() 所有接口调用成功，才会返回，它里面接收的参数是 promise对象的数组
-    await Promise.all(atUserIdList.map(userId => {
-      return createAtRelation(blog.id, userId)
-    }))
+    await Promise.all(
+      atUserIdList.map((userId) => {
+        return createAtRelation(blog.id, userId)
+      })
+    )
 
     return new SuccessModel(blog)
   } catch (ex) {
@@ -98,23 +82,20 @@ async function getHomeBlogList(userId, pageIndex = 0) {
   const result = await getFollowersBlogList({
     userId,
     pageIndex,
-    pageSize: PAGE_SIZE
+    pageSize: PAGE_SIZE,
   })
-  const {
-    count,
-    blogList
-  } = result || {}
+  const { count, blogList } = result || {}
 
   return new SuccessModel({
     isEmpty: blogList.length === 0,
     blogList,
     pageSize: PAGE_SIZE,
     pageIndex,
-    count
+    count,
   })
 }
 
 module.exports = {
   create,
-  getHomeBlogList
+  getHomeBlogList,
 }

@@ -4,28 +4,16 @@
  */
 
 const router = require('koa-router')()
-const {
-  loginCheck
-} = require('../../middlewares/loginChecks')
-const {
-  getProfileBlogList
-} = require('../../controller/blog-profile')
-const {
-  follow,
-  unFollow
-} = require('../../controller/user-relation')
-const {
-  getBlogListStr
-} = require('../../utils/blog')
+const { loginCheck } = require('../../middlewares/loginChecks')
+const { getProfileBlogList } = require('../../controller/blog-profile')
+const { follow, unFollow } = require('../../controller/user-relation')
+const { getBlogListStr } = require('../../utils/blog')
 
 router.prefix('/api/profile')
 
 // 加载更多
 router.get('/loadMore/:userName/:pageIndex', loginCheck, async (ctx, next) => {
-  let {
-    userName,
-    pageIndex
-  } = ctx.params
+  let { userName, pageIndex } = ctx.params
   pageIndex = parseInt(pageIndex) // 转换为 number 类型
   const result = await getProfileBlogList(userName, pageIndex)
 
@@ -36,12 +24,8 @@ router.get('/loadMore/:userName/:pageIndex', loginCheck, async (ctx, next) => {
 
 // 关注
 router.post('/follow', loginCheck, async (ctx, next) => {
-  const {
-    id: myUserId
-  } = ctx.session.userInfo
-  const {
-    userId: curUserId
-  } = ctx.request.body
+  const { id: myUserId } = ctx.session.userInfo
+  const { userId: curUserId } = ctx.request.body
 
   // 调用 controller 层，myUserId 去关注 curUserId
   ctx.body = await follow(myUserId, curUserId)
@@ -49,12 +33,8 @@ router.post('/follow', loginCheck, async (ctx, next) => {
 
 // 取消关注
 router.post('/unFollow', loginCheck, async (ctx, next) => {
-  const {
-    id: myUserId
-  } = ctx.session.userInfo
-  const {
-    userId: curUserId
-  } = ctx.request.body
+  const { id: myUserId } = ctx.session.userInfo
+  const { userId: curUserId } = ctx.request.body
 
   // 调用 controller 层，myUserId 取消关注 curUserId
   ctx.body = await unFollow(myUserId, curUserId)

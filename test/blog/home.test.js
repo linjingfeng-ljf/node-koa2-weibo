@@ -23,7 +23,7 @@ const testUser = {
   userName,
   password,
   nickName: userName,
-  gender: 1
+  gender: 1,
 }
 
 // 存储 cookie（为了获取 COOKIE）
@@ -39,7 +39,7 @@ test('注册一个用户，应该成功', async () => {
 test('登录，应该成功', async () => {
   const res = await server.post('/api/user/login').send({
     userName,
-    password
+    password,
   })
   expect(res.body.errno).toBe(0)
   COOKIE = res.headers['set-cookie'].join(';')
@@ -54,10 +54,13 @@ test('创建一条微博，应该成功', async () => {
   const image = '/xxx.png'
 
   // 开始测试
-  const res = await server.post('/api/blog/create').send({
-    content,
-    image
-  }).set('cookie', COOKIE)
+  const res = await server
+    .post('/api/blog/create')
+    .send({
+      content,
+      image,
+    })
+    .set('cookie', COOKIE)
   expect(res.body.errno).toBe(0)
   expect(res.body.data.content).toBe(content)
   expect(res.body.data.image).toBe(image)

@@ -3,9 +3,7 @@
  * @author ljf
  */
 
-const {
-  User
-} = require('../../src/db/model/index')
+const { User } = require('../../src/db/model/index')
 
 test('User 用户数据模型的各个属性，符合预期', () => {
   // build 会构建一个内存的 User 实例，但不会提交到数据库中
@@ -16,7 +14,7 @@ test('User 用户数据模型的各个属性，符合预期', () => {
     nickName: '张三',
     // gender: 1,
     picture: '/xxx.png',
-    city: '东莞'
+    city: '东莞',
   })
 
   // 验证各个属性

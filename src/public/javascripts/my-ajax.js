@@ -42,7 +42,7 @@
     // 上传文件
     window.ajax.upload = function (url, file, callback) {
         var formData = new FormData()
-        formData.append('file', file)
+        formData.append('file', file) // 对应 routes/api/utils.js 中的 ctx.req.files['file']
         $.ajax({
             type: 'POST',
             url,

@@ -4,13 +4,8 @@
  */
 
 const path = require('path')
-const {
-  ErrorModel,
-  SuccessModel
-} = require('../model/ResModel')
-const {
-  uploadFileSizeFailInfo
-} = require('../model/ErrorInfo')
+const { ErrorModel, SuccessModel } = require('../model/ResModel')
+const { uploadFileSizeFailInfo } = require('../model/ErrorInfo')
 const fse = require('fs-extra')
 
 // 存储目录
@@ -18,7 +13,8 @@ const DIST_FOLDER_PATH = path.join(__dirname, '..', '..', 'uploadFiles')
 // __dirname 是当前文件，两个 .. 是上层的上层，就是 src 的同级目录，找到 uploadFiles 文件夹
 
 // 判断文件夹是否存在，不存在的话，就新建一个（下面这段代码只会在服务器启动时，运行一次）
-fse.pathExists(DIST_FOLDER_PATH).then(exist => {
+// app.js 文件 调用 utilsAPIRouter 的时候，会先执行这里（app.js -> router/api/utils.js -> controller/utils.js）
+fse.pathExists(DIST_FOLDER_PATH).then((exist) => {
   if (!exist) {
     fse.ensureDir(DIST_FOLDER_PATH) // 新建文件夹
   }
@@ -30,17 +26,12 @@ const MIX_SIZE = 1024 * 1024 * 1024
 // 文件操作都是IO操作，异步的，所以要用 async 和 await
 /**
  * 保存文件
- * @param {string} name 文件名 
+ * @param {string} name 文件名
  * @param {string} type 文件类型
  * @param {number} size 文件体积大小
- * @param {string} filePath 文件路径 
+ * @param {string} filePath 文件路径
  */
-async function saveFile({
-  name,
-  type,
-  size,
-  filePath
-}) {
+async function saveFile({ name, type, size, filePath }) {
   if (size > MIX_SIZE) {
     await fse.remove(filePath) // 文件过大时，先删了它，不要占用内存空间
     return new ErrorModel(uploadFileSizeFailInfo)
@@ -53,8 +44,9 @@ async function saveFile({
 
   // 返回信息
   // '/2.png'
+  // 参考 app.js 文件的静态文件处理 app.use(koaStatic(path.join(__dirname, '..', 'uploadFiles')))
   return new SuccessModel({
-    url: '/' + fileName
+    url: '/' + fileName,
   })
 
   // 备注：
@@ -65,5 +57,5 @@ async function saveFile({
 }
 
 module.exports = {
-  saveFile
+  saveFile,
 }

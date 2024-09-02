@@ -3,15 +3,9 @@
  * @author ljf
  */
 
-const {
-  PAGE_SIZE
-} = require('../conf/constant')
-const {
-  SuccessModel
-} = require('../model/ResModel')
-const {
-  getSquareCacheList
-} = require('../cache/blog')
+const { PAGE_SIZE } = require('../conf/constant')
+const { SuccessModel } = require('../model/ResModel')
+const { getSquareCacheList } = require('../cache/blog')
 
 /**
  * 获取广场的微博列表
@@ -28,10 +22,10 @@ async function getSquareBlogList(pageIndex = 0) {
     blogList,
     pageSize: PAGE_SIZE,
     pageIndex,
-    count: result.count
+    count: result.count,
   })
 }
 
 module.exports = {
-  getSquareBlogList
+  getSquareBlogList,
 }

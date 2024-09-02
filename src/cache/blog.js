@@ -3,13 +3,8 @@
  * @author ljf
  */
 
-const {
-  get,
-  set
-} = require('./_redis')
-const {
-  getBlogListByUser
-} = require('../services/blog')
+const { get, set } = require('./_redis')
+const { getBlogListByUser } = require('../services/blog')
 
 // 存储在 redis 的缓存的前缀
 const KEY_PREFIX = 'weibo:square:'
@@ -32,7 +27,7 @@ async function getSquareCacheList(pageIndex, pageSize) {
   // 没有缓存，则读取数据库
   const result = await getBlogListByUser({
     pageIndex,
-    pageSize
+    pageSize,
   })
 
   // 设置缓存，过期时间 1min
@@ -42,5 +37,5 @@ async function getSquareCacheList(pageIndex, pageSize) {
 }
 
 module.exports = {
-  getSquareCacheList
+  getSquareCacheList,
 }

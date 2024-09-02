@@ -37,6 +37,7 @@ router.get('/register', async (ctx, next) => {
 })
 
 // 设置页
+// 设置页需要有 ctx.session.userInfo 所以要使用 loginRedirect 中间件，判断是否登录
 router.get('/setting', loginRedirect, async (ctx, next) => {
   await ctx.render('setting', ctx.session.userInfo)
 })
