@@ -4,21 +4,21 @@
  */
 
 const seq = require('../seq')
-const {
-  INTEGER
-} = require('../types')
+const { INTEGER } = require('../types')
 
 const UserRelation = seq.define('userRelation', {
-  userId: { // 粉丝的 id
+  userId: {
+    // 粉丝的 id
     type: INTEGER,
     allowNull: false,
-    comment: '用户 id'
+    comment: '用户 id',
   },
-  followerId: { // 被关注者的 id
+  followerId: {
+    // 被关注者的 id
     type: INTEGER,
     allowNull: false,
-    comment: '被关注用户的 id'
-  }
+    comment: '被关注用户的 id',
+  },
 })
 
 module.exports = UserRelation

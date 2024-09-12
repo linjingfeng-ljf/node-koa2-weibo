@@ -59,6 +59,10 @@ function _formatContent(obj) {
     REG_FOR_AT_WHO,
     (matchStr, nickName, userName) => {
       // replace 替换与正则表达式有关， REG_FOR_AT_WHO: /@(.+?)\s-\s(\w+?)\b/g
+      // @(.+?) 是 @昵称（遇到后面是空格就结束，第一个括号是昵称的， .+? 是多个任意字符）
+      // \s-\s 是 横杠前后都是空格
+      // (\w+?)\b 是 用户名（\b 是字母结尾，第二个括号是用户名， w+? 是多个英文或下划线）
+
       // matchStr 匹配到 @张三 - zhangsan
       // nickName 匹配到正则表达式的第一个括号
       // userName 匹配到正则表达式的第二个括号

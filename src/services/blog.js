@@ -74,9 +74,9 @@ async function getFollowersBlogList({ userId, pageIndex = 0, pageSize = 10 }) {
     offset: pageSize * pageIndex, // 跳过多少条
     order: [['id', 'desc']],
     include: [
+      // 连表查询（2个对象，2张表）
       {
-        // 连表查询
-        model: User, // 查用户
+        model: User, // 查用户（获取当前微博是哪个用户的）
         attributes: ['userName', 'nickName', 'picture'],
       },
       {
@@ -85,8 +85,9 @@ async function getFollowersBlogList({ userId, pageIndex = 0, pageSize = 10 }) {
         where: {
           userId,
           // 通过粉丝的 id ，也就是当前登录用户的 id ，去查 UserRelation 表里面的所有的 followerId ，即查到所有关注者的 id
-          // 再通过 User 表，查到所有关注者的 id 对应的用户，
-          // 最后通过 Blog 表，查到所有关注者发表的微博
+          // Blog 的 userId 会关联到 UserRelation 的 followerId，建立了外键关系（参考 src/db/model/index.js）
+          // 这时候 Blog 的 userId 就会找到。通过 Blog 表，查到所有关注者发表的微博
+          // 再通过 User 表，查到所有关注者的 id 对应的用户
         },
       },
     ],

@@ -7,15 +7,12 @@ const {
   getUserByFollower,
   getFollowerByUser,
   addFollower,
-  deleteFollower
+  deleteFollower,
 } = require('../services/user-relation')
-const {
-  SuccessModel,
-  ErrorModel
-} = require('../model/ResModel')
+const { SuccessModel, ErrorModel } = require('../model/ResModel')
 const {
   addFollowerFailInfo,
-  deleteFollowerFailInfo
+  deleteFollowerFailInfo,
 } = require('../model/ErrorInfo')
 
 /**
@@ -24,14 +21,11 @@ const {
  */
 async function getFans(userId) {
   // 调用 service 层
-  const {
-    count,
-    userList
-  } = await getUserByFollower(userId)
+  const { count, userList } = await getUserByFollower(userId)
 
   return new SuccessModel({
     count,
-    fansList: userList
+    fansList: userList,
   })
 }
 
@@ -41,14 +35,11 @@ async function getFans(userId) {
  */
 async function getFollowers(userId) {
   // 调用 service 层
-  const {
-    count,
-    userList
-  } = await getFollowerByUser(userId)
+  const { count, userList } = await getFollowerByUser(userId)
 
   return new SuccessModel({
     count,
-    followersList: userList
+    followersList: userList,
   })
 }
 
@@ -85,5 +76,5 @@ module.exports = {
   getFans,
   getFollowers,
   follow,
-  unFollow
+  unFollow,
 }

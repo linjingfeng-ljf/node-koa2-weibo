@@ -1,19 +1,15 @@
 /**
- * @description 
+ * @description
  * @author ljf
  */
 
 const {
   getAtRelationCount,
   getAtUserBlogList,
-  updateAtRelation
+  updateAtRelation,
 } = require('../services/at-relation')
-const {
-  SuccessModel
-} = require('../model/ResModel')
-const {
-  PAGE_SIZE
-} = require('../conf/constant')
+const { SuccessModel } = require('../model/ResModel')
+const { PAGE_SIZE } = require('../conf/constant')
 
 /**
  * 获取 @ 我的微博数量
@@ -23,7 +19,7 @@ async function getAtMeCount(userId) {
   // 调用 service 层
   const count = await getAtRelationCount(userId)
   return new SuccessModel({
-    count
+    count,
   })
 }
 
@@ -37,19 +33,16 @@ async function getAtMeBlogList(userId, pageIndex = 0) {
   const result = await getAtUserBlogList({
     userId,
     pageIndex,
-    pageSize: PAGE_SIZE
+    pageSize: PAGE_SIZE,
   })
-  const {
-    count,
-    blogList
-  } = result
+  const { count, blogList } = result
 
   return new SuccessModel({
     isEmpty: blogList.length === 0,
     blogList,
     pageSize: PAGE_SIZE,
     pageIndex,
-    count
+    count,
   })
 }
 
@@ -60,21 +53,24 @@ async function getAtMeBlogList(userId, pageIndex = 0) {
 async function markAsRead(userId) {
   // 如果对数据库有 “新增” “更新” 时，最好都用 try catch
   try {
-    await updateAtRelation({
-      newIsRead: true
-    }, {
-      userId,
-      isRead: false
-    })
+    await updateAtRelation(
+      {
+        newIsRead: true,
+      },
+      {
+        userId,
+        isRead: false,
+      }
+    )
   } catch (ex) {
     console.error(ex)
   }
 
-  // 不需要返回 SuccessModel 或者 ErrorModel
+  // 不需要返回 SuccessModel 或者 ErrorModel（所有用 try catch 来包裹一下，至少知道是否有报错）
 }
 
 module.exports = {
   getAtMeCount,
   getAtMeBlogList,
-  markAsRead
+  markAsRead,
 }

@@ -11,12 +11,12 @@ module.exports = {
   // 张三
   ID: 1, // 临时的
   COOKIE:
-    'weibo.sid=x09lSb-AHzX1oBZvBqyio_9Q8z0wre4O; weibo.sid.sig=Y-BGyXpHRxU84Ec3UFfzSJB1UHQ', // 临时的
+    'weibo.sid=CBVqGibJdluqdwb0LiPETK48GyQJJ1mN; weibo.sid.sig=JKOxDdUq0G8tlurQ2Kz4kYLeJqo', // 临时的
   USER_NAME: 'zhangsan', // 跟着上面的 COOKIE 变化，也是临时的
 
   // 李四
   ID_1: 2, // 临时的
   COOKIE_1:
-    'weibo.sid=QlhmVLFKUT7GWR4WdnTaDckwNzZ-xqPp; weibo.sid.sig=nrEzLmacsZX4_m4dxbT4gj0bt3Q', // 临时的
+    'weibo.sid=dbiLwCLRTH3sOjNkw-AsDwrUuh80awl3; weibo.sid.sig=FfmUxPkpdad9lhVhageJ_EOMP6s', // 临时的
   USER_NAME_1: 'lisi', // 跟着上面的 COOKIE 变化，也是临时的
 }

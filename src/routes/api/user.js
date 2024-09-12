@@ -106,9 +106,9 @@ router.get('/getAtList', loginCheck, async (ctx, next) => {
   const { id: userId } = ctx.session.userInfo
   const result = await getFollowers(userId)
   const { followersList } = result.data
-  const list = followersList.map((user) => {
-    return `${user.nickName} - ${user.userName}`
-  })
+  const list = followersList.map(
+    (user) => `${user.nickName} - ${user.userName}`
+  )
 
   // 格式如： ['张三 - zhangsan', '李四 - lisi', '昵称 - userName']
   ctx.body = list
