@@ -1,0 +1,32 @@
+对应文件夹（4-koa2-jwt）
+一、操作步骤：
+1、先新建一个 koa2 项目，并且运行起来（参考 "1_操作流程" 的文本 ）
+
+2、npm i koa-jwt --save  （安装 jwt）
+   在 app.js 中引入插件，并配置参数
+
+3、在根目录中，新建 conf 文件夹，在里面新建 constants.js ，用来设置固定参数
+
+3、npm i jsonwebtoken --save  （安装加密的 token）
+
+
+
+二、用到的4个文件
+1、根目录的 app.js （配置文件参数）
+2、conf 文件夹的 constants （token 秘钥）
+3、routes 文件夹的 index.js （服务端文件）
+4、views 文件夹的 index.ejs （客户端文件）
+
+
+
+三、启动项目
+	npm run start
+	查看 bin 文件夹下的 www ，端口是 3000，就是 localhost:3000
+
+
+
+四、jwt VS session（各有使用场景）
+	jwt 存在客户端浏览器；session 存在服务端后台
+	jwt 使用 token（前端需要手动设置放在请求头）；session 使用 cookie（前端的浏览器自带）
+	jwt 可跨域；session不可跨域
+

@@ -1,0 +1,17 @@
+0-koa2-weibo：视频教程的项目（参考）
+
+1-koa2-weibo-code：练习代码（核心）
+
+2-sequelize-test：数据库
+
+3-redis: 数据库内存缓存
+
+4-koa2-jwt：jwt 登录
+
+5-nginx：线上运行项目
+
+
+
+
+
+

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title><%= title %></title>
+</head>
+
+<body>
+  <h1><%= title %></h1>
+  <p>EJS Welcome to <%= title %></p>
+  <button onclick="handleUserInfo()">获取用户信息</button>
+
+  <script>
+    let token = ''
+
+    console.log('模拟登陆')
+    // 模拟登陆
+    // 一组 ajax 请求，需要4行代码
+    var xhr = new XMLHttpRequest()
+    xhr.onload = function () {
+      console.log('登陆成功，token: ', JSON.parse(xhr.responseText))
+      const res = JSON.parse(xhr.responseText)
+      token = res && res.data
+    }
+    xhr.open('POST', '/login', true)
+    xhr.setRequestHeader('Contene-Type', 'application/json')
+    xhr.send(JSON.stringify({
+      userName: 'zhangsan',
+      password: 'abc'
+    }))
+
+    // 获取用户信息
+    // 登陆成功后，拿到后端的 token ，通过 token 再次调用后端接口，拿到用户信息
+    function handleUserInfo() {
+      console.log('获取用户信息')
+      var xhr1 = new XMLHttpRequest()
+      xhr.onload = function () {
+        console.log('获取成功，data：', JSON.parse(xhr.responseText))
+      }
+      xhr.open('GET', '/getUserInfo', true)
+      xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+      xhr.send()
+    }
+  </script>
+</body>
+
+</html>

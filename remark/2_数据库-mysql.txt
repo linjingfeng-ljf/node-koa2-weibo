@@ -1,0 +1,121 @@
+对应软件（mysql）
+一、操作步骤：
+1、安装软件 Mysql 和 Workbench（ 用户名：root   密码：0000 ）
+
+2、参考以前的学习资料  F:\LJF\C#\program\mysql
+
+3、Ctrl + R 运行 cmd ，进入黑窗口，net start mysql57 ，启动数据库服务端
+
+4、软件用到的图标，顶部第4个，创建一个新的数据库 koa2_weibo_db
+   中间框写sql语句的窗口，第3个图标（闪电），运行sql语句
+
+5、创建表：左侧 > 数据库名下的"Tables" ，右键，Create Table
+   修改表：表名，右键，Alter Table
+
+
+
+二、软件用到的sql语句
+
+-- 使用数据库
+
+use koa2_weibo_db;
+
+
+
+-- 查询 select
+
+-- 不推荐用 * 来查询，影响性能
+
+-- where and 搜索筛选
+
+select * from users;
+
+select username,nickname from users;
+
+select username,nickname from users where username='zhangsan'and`password`='123';
+
+
+
+select * from blogs order by id desc;
+
+
+
+-- 新增 insert
+
+-- password 是关键字，所以要用 ``
+
+insert into users(username,`password`,nickname) values('zhangsan','123','张三');
+
+insert into users(username,`password`,nickname) values('lisi','123','李四');
+
+insert into blogs(title,content,userid) values('标题1','内容1',1);
+
+insert into blogs(title,content,userid) values('标题2','内容2',1);
+
+insert into blogs(title,content,userid) values('标题3','内容3',2);
+
+insert into blogs(title,content,userid) values('标题4','内容4',2);
+
+
+
+-- 修改
+
+-- update 要配合 where
+
+update blogs set content='内容1内容1' where id=1;
+
+
+
+-- 删除
+
+-- delete 要配合 where
+
+delete from blogs where id=4;
+
+
+
+-- 查询总数
+
+select count(*) as `count` from blogs;
+select count(id) as `count` from blogs;
+
+
+
+-- 查询分页
+
+-- limit 限制一次查询多少条
+
+-- offset 跳过几条数据
+
+select * from blogs order by id desc limit 2;
+
+select * from blogs order by id desc limit 2 offset 2;
+
+
+
+-- 设置外键（在这个软件的界面中一堆操作）
+
+-- 下面这行代码会报错，因为没有 users 表中没有 id 为 3
+
+insert into blogs(title,content,userid) values('标题4','内容4',3);
+
+
+
+-- 外键删除级联
+
+-- users表id为1的用户被删除了，blogs表userid为1的数据也跟着被删除了
+
+delete from users where id=1;
+
+
+
+-- 连表查询
+
+select * from blogs inner join users on users.id=blogs.userid;
+
+
+
+select blogs.*,users.username,users.nickname 
+from blogs inner join users on users.id=blogs.userid
+where users.username='lisi'
+

@@ -1,0 +1,25 @@
+对应文件夹（2-sequelize-test）
+一、操作步骤：
+1、保证 node 版本为14+
+
+2、在 2-sequelize-test 文件夹中，cmd ，进入黑窗口
+
+3、初始化项目 npm init -y
+
+4、安装mysql库，npm install mysql2 sequelize -d
+
+5、在根目录下，新建文件夹 src ，在它里面新建 seq.js ，编写连接数据库的测试代码
+
+6、在黑窗口下，node src/seq.js ，查看是否连接上了数据库
+
+7、src 文件夹下的文件：
+   seq.js  连接数据库的配置
+   model.js  创建表的业务逻辑
+   sync.js  同步连接数据库
+   create.js  新增数据
+   select.js  查询数据
+   update.js  更新数据
+   delete.js  删除数据
+
+8、在黑窗口下，node src/sync.js ，连接数据库，并操作
+	操作其他文件，就执行 node src/xxx.js

@@ -1,0 +1,16 @@
+对应文件夹（3-redis）
+一、操作步骤：
+1、在 3-redis 文件夹，cmd ，进入黑窗口
+
+2、redis-server.exe  启动服务端（端口号 6379 ）
+
+3、cmd 打开另一个黑窗口，redis-cli.exe  启动客户端（端口号 6379 ）
+
+4、在客户端窗口操作指令：
+
+5、set name 'ljf'   设置值
+   get name         获取值   
+   keys *           获取所有值
+   exit             退出
+   先执行 dbsize 再执行 flushall         清除缓存
+

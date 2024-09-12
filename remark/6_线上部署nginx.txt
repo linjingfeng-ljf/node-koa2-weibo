@@ -1,0 +1,55 @@
+对应文件夹（5-nginx）
+一、操作步骤
+1、去官网下载安装包，解压
+
+2、进入有 nginx.exe 的文件夹（5-nginx） cmd
+
+3、start nginx（启动后一闪而过是正常的）
+
+4、tasklist /fi "imagename eq nginx.exe"（查看是否启动成功）
+
+5、如果启动不成功的话，进入logs文件夹的error.log查看错误日志（一般是端口号被占用或者有中文路径名）
+   端口号被占用有两种解决方法：
+   ①推荐：进入conf文件夹，打开nginx.conf，修改代码（server > listen 将默认的80改成其它端口，例如8082 ）
+   ②win+R cmd 进入黑界面，netstat -aon|findstr "80" ，找到80的端口，例如 TCP 127.0.0.1:80 0.0.0.0:0 LISTENING 2448 ，打开任务管理器，找到服务列，找到PID为2448的，关闭这个服务
+   以上修改完，再 start nginx 和 tasklist /fi "imagename eq nginx.exe" 启动成功
+
+6、nginx -v 查看版本
+
+7、nginx -t 运行服务（在浏览器打开 localhost:8082 就会有默认页面了）到此整个nginx服务成功运行起来
+
+8、运行成功后的黑界面，无法操作指令，那么就在根文件夹 cmd ，再弄一个黑界面
+
+9、结束服务 nginx -s stop(快速停止nginx) 或者 nginx -s quit(完整有序的停止nginx) 或者 taskkill /f /t /im nginx.exe(强制结束)
+
+10、nginx -s reload ，如果修改了代码，需要重新加载配置，也就是重启，刷新浏览器的8082端口，更新页面
+
+-------------------------------------------------------------------------------
+
+11、在 5-nginx 项目文件中，进入根目录的 conf 文件夹，打开 nginx.conf 文件
+
+12、上面已经改了代码        listen       8082;  
+
+13、注释掉43~36行的代码，在它的下面新增3行代码，如下：
+        # location / {
+        #     root   html;
+        #     index  index.html index.htm;
+        # }
+        location / {
+          proxy_pass http://localhost:3000;   # localhost:3000 是微博项目运行的地址
+        }
+
+14、nginx -s reload ，在黑窗口重启项目，刷新浏览器的 http://localhost:8082 地址，页面由默认的 nginx 页面刷新为微博的项目页面
+   （ 8082 和 3000 都会显示微博项目的页面，8082 是客户端访问的，3000 是服务器的内部地址，这也就是反向代理 ）
+
+15、继续修改 nginx.conf 文件，21~25行的代码，解开注释，这是打印 nginx 的运行日志
+    将 access_log 的文件，放到微博的项目文件中，修改代码，如下：
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                     '$status $body_bytes_sent "$http_referer" '
+                     '"$http_user_agent" "$http_x_forwarded_for"';
+    access_log  F:/LJF/Node/Code/1-koa2-weibo-code/logs/access.log  main;
+    
+16、nginx -s reload ，在黑窗口重启项目，刷新浏览器的 http://localhost:8082 地址
+   （在微博的项目文件中，1-koa2-weibo-code -> logs -> access.log 就是 nginx 的运行日志）
+
+

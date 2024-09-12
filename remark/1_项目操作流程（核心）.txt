@@ -1,0 +1,348 @@
+对应文件夹（1-koa2-weibo-code）
+一、操作步骤：
+1、先安装 nvm npm yarn cnpm（通过nvm来下载多个版本的node，然后再用npm下载yarn和cnpm ）
+
+2、koa安装，npm install -g koa-generator
+
+3、以ejs作为模板引擎，koa2 -e 项目名称（例如：koa2 -e 1-koa2-weibo-code）
+
+4、进入创建的文件夹，cd 1-koa2-weibo-code ，并且初始化项目，npm install
+
+5、启动项目，npm run dev ，在浏览器打开 localhost:3000，启动页面，启动成功
+
+6、在黑窗口，Ctrl + C，先暂时结束运行
+
+7、npm i cross-env -D  下载环境变量的插件
+   修改 package.json 文件
+    "dev": "cross-env NODE_ENV=dev ./node_modules/.bin/nodemon bin/www",
+    "prd": "cross-env NODE_ENV=production pm2 start bin/www",
+
+8、git init ，创建一个本地的git仓库
+
+9、远程加载 GitHub 或者 Gitee 的代码，git remote add origin 克隆的地址（例如：git remote add origin git@gitee.com:linjingfengljf/weibo.git）
+
+10、git status 查看未提交的文件
+
+11、git log 查看分支（master）
+
+12、git pull origin master  拉取远程代码，存放到本地（pull 与 push 的区别）
+    有可能会提示没有公钥：在 Gitee 的设置页找到 SSH公钥
+    C盘用户文件夹下的.ssh文件夹，记事本打开 id_rsa.pub 复制内容
+    粘贴到 Gitee 设置公钥页面的“公钥”下，生成公钥
+    再执行一次 git pull origin master ，完成
+    此时要在根目录下生成 .gitignore 文件（用来git提交时，忽略哪些本地文件，例如node_modules）
+
+（步骤13~~步骤18 是一个完整详细的提交过程）
+
+13、git status  查看未提交的文件
+
+14、git diff  查看详细代码，q 是退出
+
+15、git add .  添加所有文件到暂存区
+
+16、git commit -m "init project"  将暂存区的文件提交到远程仓库
+
+17、git log  查看所有提交文件
+
+18、git push origin master  将本地代码，推送到远程仓库中，此时的远程仓库才有最新代码（pull 与 push 的区别）
+
+19、在根目录下，创建 src 文件夹，用来放业务代码的，将 public routes views app.js 这4个放进里面
+
+20、在 bin 文件夹下的 WWW 文件中，修改 var app = require('../src/app');
+    一般地，项目的启动文件都是 index.js 或者 app.js ，它里面即有启动各种插件的，也有业务的，所以很臃肿
+    这里则是将启动各种插件的文件全都放在 WWW 文件，业务相关的则放在 app.js ，然后再用 WWW 调用 app.js ，这样是比较合理的
+
+21、每次提交到Gitee仓库，都是常规的3条指令
+    （git diff 查看修改了哪些代码）  git add .  接着  git commit -m "refactor: 调整目录结构"  接着  git push origin master
+22、查看提交的信息，2条指令
+    git log  （查看提交的记录，复制某一次详细提交的信息，一串长长的数字英文）
+    git show 粘贴数字英文（弹出界面后，h 是帮助，q 是退出）
+
+23、每次 git commit -m 的时候，如果提示配置全局用户名称或者邮箱
+    git config --global user.name "linjingfeng-ljf"
+    git config --global user.email "7945959+linjingfengljf@user.noreply.gitee.com"
+
+---------------------------------------------------------------------------------------------
+
+24、处理完 mysql sequilize redis 之后
+
+25、在 1-koa2-weibo-code 文件夹，cmd ，进入黑窗口（保证 node 14+）
+
+26、npm i redis -d
+     
+27、在 src 文件夹下新建 conf 文件夹，用来存放数据库相关的文件，这里新建 db.js 文件
+
+28、js文件的开头，都是如下格式：（用 /** 来使用 ）
+    /**
+     * @description 存储配置
+     * @author ljf
+     */
+
+29、在 src 文件夹下新建 cache 文件夹，用来存放连接 redis 的文件，这里新建 _redis.js 文件（文件名前面加个 _ 表示个人使用的文件 ）
+
+30、在 src 文件夹下新建 utils 文件夹，用来存放环境变量的文件，这里新建 env.js 文件（分层分模块，使得变量统一管理）
+
+31、声明函数之后，在它的上面也要注释，都是如下格式：（用 /** 来使用）
+    /**
+     * redis set
+     * @param {string} key 键
+     * @param {string} val 值
+     * @param {number} timeout 过期时间，单位 s 
+     */
+
+32、配置 session 和 cookie
+    npm i koa-redis koa-generic-session --save
+    在 app.js 和 routes 文件夹下的 index.js 写代码
+
+33、npm run dev  运行项目
+    打开浏览器 http://localhost:3000/json ，正常模式和无痕模式都打开这个地址，会各自生成 cookie
+    打开 redis 客户端黑窗口，输入指令：keys *  ，就能找到与浏览器 cookie 相对应的两个 session
+    在 redis 客户端黑窗口下，查看相关信息，get weibo:sess:6bbNOom23u7muDnhtbK9HE3fR0D30yv3  或者  ttl weibo:sess:6bbNOom23u7muDnhtbK9HE3fR0D30yv3
+
+34、下载安装单元测试 jest，  npm i jest --save-dev
+
+35、在 package.json 文件中改代码， "test": "cross-env NODE_ENV=test jest --runInBand --forceExit --colors"
+
+36、在根目录文件夹下，新建 test 文件夹，在里面新建 .test.js 后缀的测试文件，编写代码
+
+37、运行单元测试（客户端），  npm run test
+
+38、jest 测试 http请求， npm i supertest --save-dev
+
+39、运行单元测试（服务端），  npm run test
+
+40、安装 mysql 和 sequelize ，   npm i mysql2 sequelize --save
+
+41、在 src 文件夹下，新建 db 文件夹，用来存放数据库文件，将另一个项目 2-sequelize-test 的 seq.js 和 sync.js 拷贝到这里
+
+42、安装 eslint ，  npm i eslint babel-eslint --save-dev
+
+43、在根目录下，新建两个文件 .eslintignore 和 .eslintre.json
+    在 package.json 文件，新增一条 eslint 的验证规则   "lint": "eslint --ext .js ./src",
+
+44、运行 eslint 验证规则，  npm run lint
+
+45、git 代码提交之前的验证， npm i pre-commit --save-dev
+    在 package.json 文件中增加 git commit 提交代码之前的 eslint 验证规则 pre-commit
+
+46、调试代码 inspect
+    在 package.json 文件中，  "dev": "cross-env NODE_ENV=dev ./node_modules/.bin/nodemon --inspect=9229 bin/www",
+
+47、npm run dev 运行项目，在浏览器打开  chrome://inspect
+    点击界面中的 inspect ，弹出新界面，这个界面有点类似服务端的黑窗口（在某行代码前设置 debugger，一般在跳转路由处设置 ）
+
+48、完善开发环境：404 和 错误页（包括模板和路由），需要写代码和拷贝文件
+    app.js
+    router/index.js 和 router/view/error.js
+    views/404.ejs 和 views/error.ejs
+
+
+
+
+
+二、开发项目
+1、开发每一个单独的页面以及对应的API：
+   views 文件夹的页面文件
+   routes 文件夹的 api 文件夹（接口文件）和 view 文件夹（路由跳转文件）
+   controller 文件夹的业务逻辑文件
+   services 文件夹的数据库操作文件
+
+2、git checkout -b feature-login（创建一个登陆注册分支）
+
+3、创建完数据库某张表的模型之后，在黑窗口下，node src/db/sync.js（同步数据库，所有数据清空，以前的数据要重新建）
+
+4、npm i ajv --save（json schema 校验）
+
+5、分支代码提交到主干
+   先在分支 feature-login 进行操作（3步）
+  （git diff）
+   git add .
+   git commit -m “feat：新增加xxx”
+   git push origin feature-login
+
+   git checkout master（切换至主干）
+   git pull origin master（主干获取最新代码，有可能别人改了主干）（pull 与 push 有区别）
+   git merge feature-login（从主干获取分支代码）
+   git log（查看记录）
+   git push origin master（更新远程代码，主干已有分支的代码）（pull 与 push 有区别）
+   git branch（查看分支）
+
+6、git checkout -b feature-user-setting（创建一个用户设置分支）
+
+7、npm i formidable-upload-koa fse --save（图片上传服务端）
+   （插件 fse 安装错了，别安装）
+
+8、卸载 fse ，npm uninstall fse --save
+
+9、npm i fs-extra --save（图片上传服务端）
+
+10、git checkout -b feature-create-blog（创建一个微博的分支）
+
+11、创建完数据库某张表的模型之后，在黑窗口下，node src/db/sync.js（同步数据库，所有数据清空，以前的数据要重新建）
+
+12、npm i xss --save（过滤 xss 攻击，写入代码去破坏数据库）
+
+13、git checkout -b feature-profile（创建一个个人主页的分支）
+
+14、npm i date-fns --save（时间格式化）
+
+15、npm i ejs --save（后端生成 html 模板）
+
+16、git checkout -b feature-square（创建一个广场页的分支）
+
+17、git checkout -b feature-fans（创建一个粉丝的分支） 
+
+18、git checkout -b feature-home（创建一个首页的分支） 
+
+19、git checkout -b feature-at（创建一个@的分支） 
+
+20、git checkout -b feature-at-me（创建一个@提到我的分支）
+
+21、项目用到的 mysql 语句：
+    use koa2_weibo_db;
+
+
+    select * from users;
+
+
+    select * from blogs;
+
+
+    select * from userrelations;
+
+
+    select * from atrelations;
+
+
+
+
+
+三、线上环境
+1、部署方法，有3种：
+   ① 有自己的运维团队（大公司）
+   ② git + webhook，合并到 master 即自动触发部署（小公司）
+   ③ pm2 deploy，手动将本地代码部署到线上（小公司）
+
+2、git checkout -b feature-pm2（创建一个 pm2 的分支）
+
+3、npm install pm2 -g（安装 pm2 ）
+
+4、npm run prd（运行 pm2 线上环境）
+
+5、pm2 list（查看 pm2 所有进程的列表）
+
+6、pm2 restart www 或者 pm2 restart 0（重启服务）
+
+7、pm2 stop www 或者 pm2 stop 0（停止服务，进程还在）
+
+8、pm2 delete www 或者 pm2 delete 0（删除进程）
+
+9、npm run prd（又可以再次运行 pm2 线上环境）
+
+10、pm2 info www 或者 pm2 info 0（查看配置环境）
+
+11、pm2 log www 或者 pm2 log 0（查看运行日志）
+
+12、pm2 monit www 或者 pm2 monit 0（监控后台）
+
+13、pm2 有进程守护的作用，一个地方报错，它不会去影响其他地方的正常运行
+    例子：src -> routes -> view -> error.js 写了个错误例子，在浏览器输入 http://localhost:3000/get-an-error
+
+14、在项目根目录创建 logs 文件夹
+
+15、在项目根目录创建 pm2.conf.json 文件，写入配置参数，如下：
+{
+  "apps": {
+    "name": "weibo", // 项目名称
+    "script": "bin/www", // 项目启动文件
+    "watch": true, // 监听项目运行（报错）
+    "ignore_watch": ["node_modules", "logs", "uploadFiles"], // 忽略的监听文件夹
+    "instances": 2, // 本地电脑的 cpu 是几核
+    "error_file": "./logs/err.log", // 错误日志
+    "out_file": "./logs/out.log", // 运行日志
+    "log_date_format": "YYYY-MM-DD HH:mm:ss" // 每条错误日志的时间
+  }
+}
+
+16、修改 package.json 文件，修改 pm2 的启动指令
+    "prd": "cross-env NODE_ENV=production pm2 start pm2.conf.json",
+
+17、重新启动新配置的 pm2 文件
+    pm2 list
+    pm2 stop www
+    pm2 delete www
+    npm run prd
+
+18、之后的项目线上运行指令就是：
+    npm run prd
+    pm2 stop weibo 或者 pm2 stop 0
+    pm2 delete weibo 或者 pm2 delete 0
+
+19、在 logs 文件夹里面，可以查看运行日志和错误日志
+
+19、运行 nginx 项目，在 5-nginx -> conf -> nginx.conf 文件中，修改代码：
+   （端口，反向代理到微博项目的浏览器地址，nginx的运行日志等）
+   （微博项目文件中 1-koa2-weibo-code -> logs -> access.log ，就是nginx的运行日志）
+
+
+
+
+
+四、项目启动的前提
+1、node 14+ 版本
+
+2、Ctrl + R 运行 cmd ，进入黑窗口，net start mysql57 ，启动数据库服务端（管理员身份运行 net start mysql 和 mysql -uroot -p0000；关闭数据库是 net stop mysql）
+   打开 mysql 软件，先在软件里面执行指令  use koa2_weibo_db;
+   连接数据库，在 cmd 的黑窗口，node src/db/sync.js（初始化项目，第一次使用时，同步数据库的表，所有数据清空，以前的数据要重新建）
+
+3、打开3个黑窗口，cmd
+   在 3-redis 文件夹内，redis 服务端（redis-server.exe）
+   在 3-redis 文件夹内，redis 客户端（redis-cli.exe）
+   可以打开 redis 软件，查看缓存数据
+   项目的运行（npm run dev）
+   查看 bin 文件夹下的 www ，端口是 3000，就是 localhost:3000
+
+4、npm run dev（启动项目）
+   npm run test（单元测试）（如果有外键的话，记得在 mysql 软件上，修改外键的 CASCADE ）（记得每次都要修改临时 cookie ，在 test -> testUserInfo.js）
+   npm run lint（检查代码格式规范）
+   npm run prd（线上运行，停止服务：pm2 stop weibo  ；删除服务：pm2 delete weibo ）
+
+5、项目中大部分的 console.log 只会打印在黑窗口，因为这是后端 node.js
+
+五、文件讲解
+1、bin 文件夹下的 www 是入口总启动文件
+2、src 文件夹下的 app.js 是注册文件
+3、test 文件夹是单元测试用例
+4、uploadFiles 文件夹是上传图片的（初始化项目时，可以删除里面的图片）
+5、logs 文件夹是打印日志的
+
+6、src 文件夹下的文件
+	cache：缓存 redis
+	conf：配置参数
+	controller：前端业务逻辑层
+	db：数据库层
+	middlewares：中间件
+	model：后端返回数据格式化
+	public：前端静态文件 html css js
+	routes：前端跳转 后端接口api
+	services：后端数据层
+	utils：公共封装文件
+	validatoer：数据格式校验 json-schema
+	views：前端文件 ejs
+
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+单元测试的时候 zhangsan 和 lisi
+
