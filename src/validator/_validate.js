@@ -15,6 +15,7 @@ const ajv = new Ajv({
  */
 function validate(schema, data = {}) {
   const valid = ajv.validate(schema, data)
+  // 不符合校验规则，valid 为 false，返回第一个错误
   if (!valid) {
     return ajv.errors[0]
   }

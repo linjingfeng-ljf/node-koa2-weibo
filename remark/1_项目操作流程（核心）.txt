@@ -13,7 +13,7 @@
 6、在黑窗口，Ctrl + C，先暂时结束运行
 
 7、npm i cross-env -D  下载环境变量的插件
-   修改 package.json 文件
+   修改 package.json 文件（dev开发环境下，用 nodemon 工具，自动重启；prd生产环境下，用 pm2 工具，检测监听等）
     "dev": "cross-env NODE_ENV=dev ./node_modules/.bin/nodemon bin/www",
     "prd": "cross-env NODE_ENV=production pm2 start bin/www",
 
@@ -225,9 +225,11 @@
 
 2、git checkout -b feature-pm2（创建一个 pm2 的分支）
 
-3、npm install pm2 -g（安装 pm2 ）
+3、npm install pm2 -g（安装 pm2；需要翻墙才能下载安装 ）
+	在开始搜索“命令提示符”，以管理员身份运行；在黑窗口下，进入到项目文件夹，先输入 d: 回车进入d盘，再输入cd Code\Js\code\node-koa2\koa2-weibo-code，才能运行与 pm2 相关的命令
+	pm2 --version
 
-4、npm run prd（运行 pm2 线上环境）
+4、npm run prd（运行 pm2 线上环境；如果有运行 npm run dev 的话，先关闭这个进程，二选一，只能运行一个，因为用的是同个地址）
 
 5、pm2 list（查看 pm2 所有进程的列表）
 
@@ -246,7 +248,7 @@
 12、pm2 monit www 或者 pm2 monit 0（监控后台）
 
 13、pm2 有进程守护的作用，一个地方报错，它不会去影响其他地方的正常运行
-    例子：src -> routes -> view -> error.js 写了个错误例子，在浏览器输入 http://localhost:3000/get-an-error
+    例子：src -> routes -> view -> error.js 写了个错误例子 /get-an-error ，在浏览器输入 http://localhost:3000/get-an-error
 
 14、在项目根目录创建 logs 文件夹
 
@@ -260,14 +262,16 @@
     "instances": 2, // 本地电脑的 cpu 是几核
     "error_file": "./logs/err.log", // 错误日志
     "out_file": "./logs/out.log", // 运行日志
-    "log_date_format": "YYYY-MM-DD HH:mm:ss" // 每条错误日志的时间
+    "log_date_format": "YYYY-MM-DD HH:mm:ss" // 每条日志的时间格式
   }
 }
 
 16、修改 package.json 文件，修改 pm2 的启动指令
+    "prd": "cross-env NODE_ENV=production pm2 start bin/www",
+	修改为下面的
     "prd": "cross-env NODE_ENV=production pm2 start pm2.conf.json",
 
-17、重新启动新配置的 pm2 文件
+17、先删除之前 www 启动的进程，重新启动新配置的 pm2 文件
     pm2 list
     pm2 stop www
     pm2 delete www
@@ -280,7 +284,7 @@
 
 19、在 logs 文件夹里面，可以查看运行日志和错误日志
 
-19、运行 nginx 项目，在 5-nginx -> conf -> nginx.conf 文件中，修改代码：
+20、运行 nginx 项目，在 5-nginx -> conf -> nginx.conf 文件中，修改3个地方的代码，修改完才能运行：
    （端口，反向代理到微博项目的浏览器地址，nginx的运行日志等）
    （微博项目文件中 1-koa2-weibo-code -> logs -> access.log ，就是nginx的运行日志）
 
@@ -302,10 +306,10 @@
    项目的运行（npm run dev）
    查看 bin 文件夹下的 www ，端口是 3000，就是 localhost:3000
 
-4、npm run dev（启动项目）
-   npm run test（单元测试）（如果有外键的话，记得在 mysql 软件上，修改外键的 CASCADE ）（记得每次都要修改临时 cookie ，在 test -> testUserInfo.js）
+4、npm run dev（启动项目；与 npm run prd 二选一，只能运行一个，因为用的是同个地址）
+   npm run test（单元测试）（如果有外键的话，记得在 mysql 软件上，修改外键的 CASCADE，这里是针对删除用户接口的测试用例 ）（记得每次都要修改临时 cookie ，在 test/testUserInfo.js）（要注册 zhangsan 和 lisi 2个账号，先在不同浏览器登录着 zhangsan 和 lisi 的账号）
    npm run lint（检查代码格式规范）
-   npm run prd（线上运行，停止服务：pm2 stop weibo  ；删除服务：pm2 delete weibo ）
+   npm run prd（管理员身份线上运行，先翻墙全局安装 npm install pm2 -g ；停止服务：pm2 stop weibo  ；删除服务：pm2 delete weibo ）
 
 5、项目中大部分的 console.log 只会打印在黑窗口，因为这是后端 node.js
 
@@ -331,18 +335,3 @@
 	views：前端文件 ejs
 
 	
-	
-
-
-
-
-
-
-
-
-
-
-
-
-单元测试的时候 zhangsan 和 lisi
-

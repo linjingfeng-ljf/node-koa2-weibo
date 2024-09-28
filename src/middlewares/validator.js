@@ -15,6 +15,8 @@ function genValidator(validateFn) {
   async function validator(ctx, next) {
     // 校验
     const data = ctx.request.body
+
+    // 如果不符合校验规则，函数会返回一个错误对象；如果符合校验规则，函数会返回 undefined
     const error = validateFn(data)
     if (error) {
       // 验证失败
